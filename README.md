@@ -1,176 +1,138 @@
-# Data Analytics Portfolio | Yu Cyuan (Ian) Huang
+# Yu Cyuan (Ian) Huang | Data Analytics & Quantitative Finance Portfolio
 
-Welcome to my portfolio! I am a Data Analytics Master's student at Kansas State University, specializing in Python, R, and Tableau.
+**Dual M.S. in Data Analytics (Kansas State University, 2026) & Finance (2026)**  
+Based in the United States | Targeting full-time **Data Analyst, Financial Data Analyst, BI Analyst, and Quantitative Analyst** roles (open to relocation & remote).
+
+I build end-to-end analytical workflows—from automated data collection and SQL/Python/R modeling to live dashboards and quantitative backtesting—to translate messy data into measurable business and risk decisions.
+
+[LinkedIn](https://www.linkedin.com/in/ian-ychuang) | [Live BI App (Streamlit)](https://ianhuang-6f3juvgsad4euj6yrtdhwd.streamlit.app/) | [Selected Walkthroughs (YouTube)](https://youtu.be/Kf_emwlx4wM)
 
 ---
 
-## 📂 Project Gallery
-1. [**ETC Performance Dashboard: Profit & Goal Tracking**](#-etc-performance-dashboard-profit--goal-tracking-system)
-2. [**Customer Analytics & Loyalty Prediction**](#-customer-analytics--loyalty-prediction-machine-learning)
-3. [**DineWatchdog: NLP-Driven Restaurant Review Analytics**](#-dinewatchdog-nlp-driven-restaurant-review-analytics)
-4. [**Taiwan ETF Investment Strategy (Master's Thesis)**](#-taiwan-etf-investment-strategy-quantitative-finance)
-5. [**AI-Driven Financial Analytics: Retail Banking & Quant Trading**](#-ai-driven-financial-analytics-retail-banking--quant-trading)
-6. [**Air Travel Safety: A Data Storytelling Approach**](#air-safety) - Tableau visualization.
-7. [**Apple’s Supply Chain: Financial Performance Analysis**](#-apples-supply-chain-financial-performance-analysis) - Business Intelligence in Tableau.
+## Portfolio At a Glance
+
+| Project | Focus Area | Core Stack | Key Outcome / Deliverable | Links |
+|---|---|---|---|---|
+| **Customer Analytics & Loyalty Prediction** | Predictive ML & Marketing | Python, Scikit-learn, PCA, Pandas | **0.87 AUC** classification + ticket forecasting regression | [Code](./Customer_Loyalty_Segmentation_Analysis.ipynb) / [Video 1](https://youtu.be/Kf_emwlx4wM) / [Video 2](https://youtu.be/LoTIQKyX3j4) |
+| **Quantitative ETF Investment Strategy** *(Master's Thesis)* | Quant Finance & Backtesting | R, Financial Econometrics | 15-year Shiller P/E (CAPE) + MA backtest; reduced drawdowns vs. Buy & Hold | [R Script](./CAPE_Strategy_Backtest.R) |
+| **AI-Driven Financial Analytics** | Retail Banking & Quant | R (`caret`, `randomForest`, `arules`) | **96.8% accuracy** loan lead scoring; ETF 0050 & co-movement mining | [R Script](./financial_analytics_portfolio.R) |
+| **Large-Scale NLP Text-Dictionary Pipeline** *(KSU GRA)* | Data Engineering & NLP | Python, Apify | Automated scraping & 77-dimension dictionary output split (Excel/CSV) | Private Research Summary |
+| **ETC Performance Dashboard** | Executive BI & Deployment | Python, Streamlit, Pandas, Matplotlib | 24/7 cloud-hosted Profit vs. Target BI portal with Excel upload | [Live App](https://ianhuang-6f3juvgsad4euj6yrtdhwd.streamlit.app/) |
+| **Apple’s Supply Chain Financials** | Financial BI | Tableau, TEJ PRO | 10-year (2015–2025) R&D vs. margin benchmarking (top 10 suppliers) | [Presentation](https://drive.google.com/file/d/1eUzjueuxgocu1TWLkGPGZwIs5b5YPpoK/view?usp=drive_link) |
+| **DineWatchdog** | NLP & Sentiment | Python, NLTK | Automated LA restaurant review pipeline uncovering service pain points | [Notebook](./DineWatchdog_NLP_Sentiment_Analysis.ipynb) |
+| **Air Travel Safety** | Risk & Data Storytelling | Tableau, NTSB Data | 14-year aviation incident risk mapping for insurance & travel | [Presentation](https://drive.google.com/file/d/1dhq0pZVqylfm_sR_7xjjoOyX2DNwSWOn/view?usp=drive_link) |
+
 ---
 
-## 🔍 Project Details
+## Featured Projects
 
-### 🏢 ETC Performance Dashboard: Profit & Goal Tracking System
+<a id="customer-analytics"></a>
+### 1. Customer Analytics & Loyalty Prediction (Machine Learning)
+[Jupyter Notebook](./Customer_Loyalty_Segmentation_Analysis.ipynb) | [Walkthrough Part 1: EDA & BI](https://youtu.be/Kf_emwlx4wM) | [Walkthrough Part 2: ML & PCA](https://youtu.be/LoTIQKyX3j4)
+
+* **Business Problem:** Identify high-value customer tiers (*Premier* vs. *Insider*) and forecast ticket consumption to allocate marketing spend more effectively.
+* **Approach:** Applied **Principal Component Analysis (PCA)** to reduce feature noise and built supervised **Classification** (Logistic Regression, Random Forest) and **Regression** pipelines in Python, paired with behavioral segmentation across demographics and engagement frequency.
+* **Impact & Insight:** Achieved **0.87 AUC** on loyalty classification and showed that *Premier* members respond significantly more strongly to mobile and email campaigns—providing a clear targeting playbook for retention teams. Recorded a two-part video walkthrough explaining both technical tradeoffs and business takeaways.
+* **Stack:** Python, Scikit-learn, Pandas, Matplotlib, PCA
+
+---
+
+<a id="quantitative-etf"></a>
+### 2. Quantitative ETF Investment Strategy (Master's Thesis)
+[R Script](./CAPE_Strategy_Backtest.R)
+
+* **Business Problem:** Evaluate whether systematic valuation-timing rules can reduce downside risk compared to passive Buy-and-Hold investing in Taiwan equity ETFs.
+* **Approach:** Built an **R-based backtesting framework** spanning **15 years** (covering both the 2008 Global Financial Crisis and COVID-19). Calculated inflation-adjusted **Shiller P/E (CAPE) Ratios** for TAIEX and Taiwan 50 (`0050`) and engineered moving-average crossover signals (`MA4`, `MA8`, `MA12`).
+* **Impact & Insight:** Evaluated strategies using **Sharpe Ratio** and **Maximum Drawdown**. The **CAPE-MA12** strategy outperformed Buy-and-Hold in large-cap ETF (`0050`) allocation by filtering market noise and curtailing drawdowns during severe downturns.
+* **Stack:** R, Quantitative Backtesting, Financial Econometrics, Performance Analytics (`Sharpe Ratio`, `Maximum Drawdown`)
+
+---
+
+<a id="financial-analytics"></a>
+### 3. AI-Driven Financial Analytics: Retail Banking & Quant Trading
+[R Script](./financial_analytics_portfolio.R)
+
+* **Business Problem:** Apply statistical learning across three practical finance workflows—consumer loan targeting, ETF directional forecasting, and equity co-movement discovery.
+* **Approach & Results:**
+  * **Retail Banking Lead Scoring:** Trained and compared **KNN, LDA, and QDA** classifiers to predict personal loan acceptance, reaching **96.8% accuracy** for marketing prioritization.
+  * **Quantitative Trading Signals:** Built a **Random Forest** ensemble forecasting Taiwan 50 ETF (`0050`) price trends using technical indicators (`MACD`, Bias Ratio).
+  * **Portfolio Co-Movement Mining:** Applied the **Apriori Algorithm** to uncover association rules across Taiwanese equities to inform diversification decisions.
+* **Stack:** R (`caret`, `randomForest`, `arules`, `MASS`, `ggplot2`)
+
+---
+
+<a id="gra-nlp-pipeline"></a>
+### 4. Large-Scale NLP & Text-Dictionary Pipeline (KSU Graduate Research Assistantship)
+*Academic research project at Kansas State University — raw data and internal scripts are omitted for confidentiality.*
+
+* **Scope:** Supported faculty research by scraping large-scale Twitter data via Python and Apify, cleaning multi-source datasets, and processing **77 dictionary dimensions** for quantitative text analysis.
+* **Engineering Highlight:** Structured final deliverables into a scalable split architecture separating analytical summary workbooks (`Excel`) from raw master datasets (`CSV`) to maintain performance and downstream usability.
+* **Stack:** Python, Pandas, Apify, Text Processing
+
+---
+
+<a id="etc-dashboard"></a>
+### 5. ETC Performance Dashboard: Cloud BI & Goal Tracking System
+[Launch Live Streamlit App](https://ianhuang-6f3juvgsad4euj6yrtdhwd.streamlit.app/)
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ianhuang-6f3juvgsad4euj6yrtdhwd.streamlit.app/)
 
-#### 📌 Project Overview
-This project is a **cloud-hosted Business Intelligence (BI) tool** developed as a key deliverable for my **Graduate Data Analytics coursework at Kansas State University**. It is designed to streamline financial monitoring by bridging the gap between raw Excel data and executive decision-making through real-time visualizations.
-
-The core objective is to provide a clear answer to the critical business question: **"Are we reaching the profit margins and goals that we want?"**
-
-#### 🎥 Project Walkthrough & Demo
-To see the dashboard in action and understand the underlying logic, you can access the following:
-- [**Live Dashboard Link**](https://ianhuang-6f3juvgsad4euj6yrtdhwd.streamlit.app/) 
-  *Covers: Dynamic data filtering, Excel template integration, and the Profit vs. Target visualization logic.*
-
-#### 🚀 Key Technical Highlights
-- **Automated Visualization**: Engineered a system that generates **Profit Trend vs. Target Goal** charts with color-coded "Alert Zones" (Green/Red) to instantly identify performance gaps.
-- **Dynamic Data Architecture**: Implemented a multi-level filtering system (Department → Manager → Project) that reflects a complex organizational structure.
-- **Custom Goal Tracking**: Integrated a **Target Profit** feature, allowing users to define success metrics for individual projects directly within an Excel template.
-- **Cloud Deployment**: Successfully deployed to **Streamlit Cloud** with a continuous integration pipeline, ensuring the tool is accessible 24/7 without requiring local execution.
-
-#### 📊 Dashboard Architecture
-The application is organized into three strategic modules:
-1. **Business Overview (Homepage)**: Sets the context with company expertise and mission-driven content.
-2. **Performance Analytics (Departments)**: 
-   - **KPI Metrics**: Real-time calculation of Average Monthly Profit and Net Profit Margin.
-   - **Comparative Analysis**: Visual contrast between Actual Profit and Target Goals using `matplotlib` area shading.
-3. **Data Management (File Manager)**: A "Plug-and-Play" portal for uploading standardized Excel/CSV files to refresh dashboard analytics.
-
-#### 🛠️ Tech Stack
-- **Language**: Python 3.x
-- **Web Framework**: Streamlit
-- **Data Analysis**: Pandas, NumPy
-- **Visualization**: Matplotlib
-- **Cloud Hosting**: Streamlit Cloud / GitHub
-
-#### 📂 How to Use
-1. **Download the Template**: Use the `ETC_Standard_Data_v2.xlsx` provided in this repository.
-2. **Enter Project Data**: Input monthly revenue, expenses, and specific `Target_Profit` for each project.
-3. **Upload & Analyze**: Upload the file via the **File Manager** tab on the live dashboard to see instant performance insights.
+* **Business Problem:** Answer a recurring executive question—*"Are projects hitting target profit margins?"*—without manual spreadsheet reconciliation.
+* **Solution & Architecture:** Designed and deployed a 24/7 **Streamlit Cloud** BI web app featuring three modules:
+  1. **Business Overview:** Company context and executive summary view.
+  2. **Department Analytics:** Dynamic **Department → Manager → Project** drill-down filtering, Average Monthly Profit & Net Margin KPIs, and color-coded Green/Red Profit vs. Target alert zones (`matplotlib` area shading).
+  3. **File Manager (Plug-and-Play Refresh):** Upload standardized `ETC_Standard_Data_v2.xlsx` templates (with user-defined `Target_Profit` fields) to refresh analytics instantly.
+* **Cross-Functional Collaboration:** Built during KSU graduate coursework in collaboration with a non-technical MBA teammate—translating financial goals into intuitive self-serve dashboards.
+* **Stack:** Python 3, Streamlit, Pandas, NumPy, Matplotlib, Streamlit Cloud, Excel
 
 ---
 
-### 💎 Customer Analytics & Loyalty Prediction (Machine Learning)
-[**View Jupyter Notebook (Code)**](./Customer_Loyalty_Segmentation_Analysis.ipynb)
+<a id="apple-supply-chain"></a>
+### 6. Apple’s Supply Chain: Financial Performance Analysis
+[Watch Presentation Video](https://drive.google.com/file/d/1eUzjueuxgocu1TWLkGPGZwIs5b5YPpoK/view?usp=drive_link)
 
-#### 🎥 Project Presentation & Code Walkthrough
-To demonstrate the full analytical lifecycle of this project, I have recorded a comprehensive two-part walkthrough:
+![Apple Supply Chain Dashboard](./apple_supply_chain.png)
 
-- [**Video Section 1: Business Intelligence & Data Exploration**](https://youtu.be/Kf_emwlx4wM)
-  *Covers: Data cleaning, correlation analysis, and identifying key drivers of customer engagement through pivot tables and visualization.*
-
-- [**Video Section 2: Machine Learning & Dimensionality Reduction**](https://youtu.be/LoTIQKyX3j4)
-  *Covers: Implementing PCA for feature engineering, building Random Forest classification models, and evaluating regression performance for ticket forecasting.*
-
-> **Key Takeaway:** These presentations demonstrate my ability to not only build complex models but also to articulate technical findings to business stakeholders, bridging the gap between data and strategy.
-
-> **Note:** In these videos, I explain the underlying logic of the PCA dimensionality reduction and the performance comparison between the Classification and Regression models.
-
-#### 📌 Project Overview
-This project focuses on predicting customer loyalty levels (Premier vs. Insider) and ticket consumption for a service-based business. It utilizes advanced statistical modeling to help the company identify high-value customers and optimize marketing resource allocation.
-
-#### 🚀 Key Technical Highlights
-- **Predictive Modeling**: Developed Classification models (Random Forest/Logistic Regression) to predict membership conversion and Regression models for consumption forecasting.
-- **Dimensionality Reduction**: Applied **Principal Component Analysis (PCA)** to reduce feature noise and improve model computational efficiency.
-- **Customer Segmentation**: Analyzed demographic and behavioral data (e.g., age, income, engagement frequency) to profile "Premier" vs "Insider" users.
-- **Actionable Insights**: Identified that Premier users are significantly more responsive to mobile/email promotions, providing a clear target for marketing campaigns.
-
-#### 🛠️ Tech Stack
-- **Language**: Python
-- **Libraries**: Scikit-learn, Pandas, Matplotlib, PCA
+* **Scope:** Evaluated **10 years (2015–2025)** of financial health and competitiveness across Apple’s top 10 Taiwanese suppliers (including TSMC and Foxconn) using the **TEJ PRO** database.
+* **Key Insights:** Quantified the relationship between R&D investment intensity and net profit margins, establishing an executive benchmarking dashboard tracking **Revenue, EPS, and Asset Efficiency** across the semiconductor supply chain.
+* **Stack:** Tableau, TEJ PRO, Financial Ratio Analysis
 
 ---
 
-### 🍕 DineWatchdog: NLP-Driven Restaurant Review Analytics
-[**View Jupyter Notebook (Code)**](./DineWatchdog_NLP_Sentiment_Analysis.ipynb)
+<a id="dinewatchdog"></a>
+### 7. DineWatchdog: NLP-Driven Restaurant Review Analytics
+[Jupyter Notebook](./DineWatchdog_NLP_Sentiment_Analysis.ipynb)
 
-#### 📌 Project Overview
-DineWatchdog is an end-to-end NLP project that scrapes and analyzes LA restaurant reviews to identify service gaps that numerical ratings fail to reveal.
-
-#### 🚀 Key Technical Highlights
-- **Automated Web Scraping**: Collected real-time textual data from review platforms.
-- **NLP Pipeline**: Implemented tokenization, lemmatization, and POS tagging.
-- **Sentiment Analysis**: Classified customer emotions to identify recurring pain points like "wait times" and "staff attitude."
-
----
-
-### 📈 Taiwan ETF Investment Strategy (Quantitative Finance)
-[**View R Script (Code)**](./CAPE_Strategy_Backtest.R) 
-
-#### 📌 Project Overview
-This project, derived from my Master’s thesis, develops a systematic ETF investment strategy for the Taiwan stock market. By integrating the **Shiller PE Ratio (CAPE Ratio)** with **Moving Average (MA)** technical indicators, the study aims to filter market noise and identify robust entry/exit signals for long-term wealth management.
-
-#### 🚀 Key Technical Highlights
-- **Quantitative Backtesting**: Developed a rigorous backtesting framework in **R** to evaluate strategy performance over a 15-year period (including the 2008 Financial Crisis and the COVID-19 pandemic).
-- **Valuation Modeling**: Calculated the CAPE Ratio for the TAIEX and Taiwan 50 indices, adjusting corporate earnings for inflation to provide a normalized market valuation.
-- **Signal Engineering**: Implemented multiple Moving Average periods (MA4, MA8, MA12) to generate systematic trading signals, effectively reducing emotional bias in investment decisions.
-- **Performance Evaluation**: Compared the strategy against the "Buy & Hold" benchmark, finding that the CAPE-MA12 strategy significantly outperformed in large-cap ETFs (e.g., 0050) by minimizing drawdowns during market downturns.
-
-#### 🛠️ Tech Stack
-- **Language**: R
-- **Key Concepts**: Quantitative Backtesting, Financial Econometrics, CAPE Ratio, Moving Average, Portfolio Management
-
----
-
-### 💎 AI-Driven Financial Analytics: Retail Banking & Quant Trading
-[**View R Script (Code)**](./financial_analytics_portfolio.R)
-
-**📌 Project Overview**
-This comprehensive portfolio applies Machine Learning algorithms to solve real-world financial challenges across three key domains: Retail Banking (Credit Risk), Algorithmic Trading (ETF 0050 Forecast), and Institutional Investment Behavior. 
-
-**🚀 Key Technical Highlights**
-* **Retail Banking Lead Scoring:** Developed classification models (KNN, LDA, QDA) to predict personal loan acceptance, achieving a **96.8% prediction accuracy** to optimize target marketing.
-* **Quantitative Trading Signals:** Engineered an ensemble predictive model using **Random Forest** to forecast Taiwan 50 ETF (0050) price trends based on technical indicators (MACD, Bias Ratio).
-* **Institutional Behavior Mining:** Deployed the **Apriori Algorithm** to discover hidden co-movement networks and association rules among Taiwanese equities for portfolio diversification.
-
-**🛠️ Tech Stack**
-* **Language:** R
-* **Libraries:** `caret`, `randomForest`, `arules`, `MASS`, `ggplot2`
+* **Scope:** Built an end-to-end NLP workflow scraping and analyzing Los Angeles restaurant reviews to surface operational gaps hidden behind star ratings.
+* **Pipeline:** Implemented automated web scraping, tokenization, lemmatization, POS tagging, and sentiment classification to pinpoint recurring drivers of negative feedback such as **wait times** and **staff attitude**.
+* **Stack:** Python, NLTK, Web Scraping, Sentiment Analysis
 
 ---
 
 <a id="air-safety"></a>
-### ✈️ Air Travel Safety: A Data Storytelling Approach
-[**Watch Presentation Video**](https://drive.google.com/file/d/1dhq0pZVqylfm_sR_7xjjoOyX2DNwSWOn/view?usp=drive_link)
+### 8. Air Travel Safety: Risk Assessment & Data Storytelling
+[Watch Presentation Video](https://drive.google.com/file/d/1dhq0pZVqylfm_sR_7xjjoOyX2DNwSWOn/view?usp=drive_link)
 
 ![Air Travel Safety Dashboard](./air_safety_dashboard.png)
 
-#### 📌 Overview
-Transformed 14 years of NTSB aviation incident data into a strategic narrative. Analyzed safety records through the lens of **Insurance Risk Assessment** and **Tourism Development**.
-
-#### 🚀 Key Highlights
-- **Narrative-Driven Analysis**: Developed a "Data Story" that guides stakeholders from broad global statistics to specific regional risk clusters.
-- **Geographic Risk Mapping**: Visualized incident density to provide actionable safety ratings for corporate travel planning.
+* **Scope:** Transformed **14 years of NTSB aviation incident data** into an executive data story oriented toward **insurance risk assessment** and **tourism development**.
+* **Key Insights:** Mapped geographic incident density to highlight regional risk clusters and support corporate travel safety planning.
+* **Stack:** Tableau, Geographic Visualization, Data Storytelling
 
 ---
 
-### 🍎 Apple’s Supply Chain: Financial Performance Analysis
-[**Watch Presentation Video**](https://drive.google.com/file/d/1eUzjueuxgocu1TWLkGPGZwIs5b5YPpoK/view?usp=drive_link)
+## Technical Skills
 
-![Apple Supply Chain Dashboard](./apple_supply_chain.png)
-
-#### 📌 Overview
-Utilizing the **TEJ PRO** database, this project evaluates the financial health and market competitiveness of Apple’s top 10 Taiwanese suppliers (e.g., TSMC, Foxconn) from 2015 to 2025.
-
-#### 🚀 Key Highlights
-- **R&D vs. Profitability**: Quantified the correlation between Research & Development investment and net profit margins.
-- **Financial Benchmarking**: Created a comparative framework to track Revenue, EPS, and Asset Efficiency across the semiconductor sector.
+* **Languages & Querying:** Python, R, SQL
+* **Analytics & Machine Learning:** Pandas, NumPy, Scikit-learn, NLTK, PCA, Random Forest, Logistic Regression, `caret`, `randomForest`, `arules`, `MASS`, `tidytext`, `tidyverse`, `sqldf`
+* **BI, Deployment & Data Collection:** Tableau, Streamlit Cloud, Matplotlib, Seaborn, `ggplot2`, Microsoft Excel, Apify, Git / GitHub
+* **Finance & Domain Expertise:** Quantitative Backtesting, Financial Modeling & Ratios, Shiller P/E (CAPE), Risk Metrics (Sharpe Ratio, Maximum Drawdown), Supply Chain BI, TEJ PRO
 
 ---
 
-## 🛠 Technical Skills
-- **Languages**: Python (Pandas, Scikit-learn, NLTK), R (TTR, PerformanceAnalytics, Tidyverse)
-- **Visualization**: Tableau, Matplotlib, Seaborn
-- **Domain**: Financial Analysis, Quantitative Backtesting, Supply Chain BI
+## Education & Contact
 
-## 👤 Contact
-**Yu Cyuan (Ian) Huang** MS in Data Analytics | Kansas State University  
-[LinkedIn](https://www.linkedin.com/in/ian-ychuang)
+* **M.S. in Data Analytics** — Kansas State University (2026)
+* **M.S. in Finance** — Taiwan (2026)
+
+Connect with me on [LinkedIn](https://www.linkedin.com/in/ian-ychuang) to discuss Data Analyst, Financial Data Analyst, or BI/Quantitative opportunities in the U.S.
